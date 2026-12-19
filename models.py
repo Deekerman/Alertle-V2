@@ -115,7 +115,7 @@ class ContentDefaults:
 @dataclass
 class Endpoint:
     id: str
-    type: str                   # discord | telegram | pushover | ntfy
+    type: str                   # discord | fluxer | telegram | pushover | ntfy
     modes: list[str] = field(default_factory=list)  # digest | lead_time | game_start | game_summary
     lead_time_minutes: int = 30
     precision_minutes: int = 0  # 0 = exact

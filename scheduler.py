@@ -121,8 +121,8 @@ async def _dispatch(
     tz_name: str,
     winner_abbrev: str = "",
 ) -> None:
-    from notifiers import discord, telegram, pushover, ntfy
-    notifier_map = {"discord": discord, "telegram": telegram,
+    from notifiers import discord, fluxer, telegram, pushover, ntfy
+    notifier_map = {"discord": discord, "fluxer": fluxer, "telegram": telegram,
                     "pushover": pushover, "ntfy": ntfy}
     mod = notifier_map.get(endpoint.type)
     if not mod:
@@ -140,8 +140,8 @@ async def _dispatch(
 
 
 async def _dispatch_standings(endpoint: Endpoint, event_name: str, body: str) -> None:
-    from notifiers import discord, telegram, pushover, ntfy
-    notifier_map = {"discord": discord, "telegram": telegram,
+    from notifiers import discord, fluxer, telegram, pushover, ntfy
+    notifier_map = {"discord": discord, "fluxer": fluxer, "telegram": telegram,
                     "pushover": pushover, "ntfy": ntfy}
     mod = notifier_map.get(endpoint.type)
     if not mod:

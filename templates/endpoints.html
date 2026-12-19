@@ -69,6 +69,7 @@
           <select id="ep-type" required onchange="onTypeChange()">
             <option value="">Select type…</option>
             <option value="discord">Discord</option>
+            <option value="fluxer">Fluxer</option>
             <option value="telegram">Telegram</option>
             <option value="pushover">Pushover</option>
             <option value="ntfy">ntfy</option>
@@ -81,6 +82,12 @@
         <div class="form-row">
           <label>Webhook URL</label>
           <input type="text" id="discord-webhook" placeholder="https://discord.com/api/webhooks/…">
+        </div>
+      </div>
+      <div id="creds-fluxer" class="creds hidden">
+        <div class="form-row">
+          <label>Webhook URL</label>
+          <input type="text" id="fluxer-webhook" placeholder="Paste the webhook URL from your Fluxer channel settings">
         </div>
       </div>
       <div id="creds-telegram" class="creds hidden">
@@ -431,6 +438,8 @@
     // Credentials
     if (data.type === 'discord') {
       document.getElementById('discord-webhook').value = data.webhook_url || '';
+    } else if (data.type === 'fluxer') {
+      document.getElementById('fluxer-webhook').value = data.webhook_url || '';
     } else if (data.type === 'telegram') {
       document.getElementById('telegram-token').value = data.bot_token || '';
       document.getElementById('telegram-chat').value = data.chat_id || '';
@@ -547,6 +556,8 @@
     // Type-specific creds
     if (type === 'discord') {
       payload.webhook_url = document.getElementById('discord-webhook').value.trim();
+    } else if (type === 'fluxer') {
+      payload.webhook_url = document.getElementById('fluxer-webhook').value.trim();
     } else if (type === 'telegram') {
       payload.bot_token = document.getElementById('telegram-token').value.trim();
       payload.chat_id = document.getElementById('telegram-chat').value.trim();

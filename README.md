@@ -64,7 +64,7 @@ The web UI will be available at `http://localhost:8888`. The first-start wizard 
 
 - Pulls live game schedules from ESPN for 20+ leagues across 7 sports
 - Matches games to your actual channel lineup via [Dispatcharr](https://github.com/Dispatcharr/Dispatcharr/) or direct XMLTV sources
-- Sends alerts via **Telegram**, **Discord**, **Pushover**, or **ntfy**
+- Sends alerts via **Telegram**, **Discord**, **Fluxer**, **Pushover**, or **ntfy**
 - Four alert modes: lead-time reminder, game-start, final score, and morning digest
 - Per-league grouped morning digest with league logos (via [game-thumbs](https://github.com/sethwv/game-thumbs))
 - Event-series support for Golf, Formula 1, Tennis, and MMA with broadcast schedule display
@@ -82,7 +82,7 @@ Alertle runs a daily scan (and on demand from the dashboard) that fetches upcomi
 
 - Python 3.11+ (for `zoneinfo` support)
 - A [Dispatcharr](https://github.com/Dispatcharr/Dispatcharr/) instance **or** a direct XMLTV URL — for channel matching
-- One or more notification endpoints (Telegram bot, Discord webhook, Pushover app, or ntfy topic)
+- One or more notification endpoints (Telegram bot, Discord or Fluxer webhook, Pushover app, or ntfy topic)
 
 ## Installation
 
@@ -150,6 +150,7 @@ Add endpoints via the web UI or directly in `config.yaml`:
 |---|---|
 | `telegram` | `bot_token`, `chat_id` |
 | `discord` | `webhook_url` |
+| `fluxer` | `webhook_url` (Fluxer webhooks are Discord-compatible) |
 | `pushover` | `app_token`, `user_key` |
 | `ntfy` | `url`, `topic` (+ optional `token`) |
 

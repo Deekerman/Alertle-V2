@@ -96,7 +96,7 @@
         </div>
         <div class="wizard-tour-card">
           <h4>📡 Endpoints</h4>
-          <p>Configure where notifications go: Telegram, Discord, Pushover, or ntfy.</p>
+          <p>Configure where notifications go: Telegram, Discord, Fluxer, Pushover, or ntfy.</p>
         </div>
         <div class="wizard-tour-card">
           <h4>⚙️ Settings</h4>
@@ -143,6 +143,7 @@
           <option value="">Select…</option>
           <option value="telegram">Telegram</option>
           <option value="discord">Discord</option>
+          <option value="fluxer">Fluxer</option>
           <option value="pushover">Pushover</option>
           <option value="ntfy">ntfy</option>
         </select>
@@ -153,6 +154,9 @@
       </div>
       <div id="w-creds-discord" class="hidden">
         <div class="form-row"><label>Webhook URL</label><input type="password" id="w-discord-webhook" placeholder="https://discord.com/api/webhooks/..."></div>
+      </div>
+      <div id="w-creds-fluxer" class="hidden">
+        <div class="form-row"><label>Webhook URL</label><input type="password" id="w-fluxer-webhook" placeholder="Paste the webhook URL from your Fluxer channel settings"></div>
       </div>
       <div id="w-creds-pushover" class="hidden">
         <div class="form-row"><label>App Token</label><input type="password" id="w-pushover-token"></div>
@@ -341,7 +345,7 @@
 
   function wizardEndpointTypeChange() {
     const t = document.getElementById('w-ep-type').value;
-    ['telegram','discord','pushover','ntfy'].forEach(type => {
+    ['telegram','discord','fluxer','pushover','ntfy'].forEach(type => {
       document.getElementById(`w-creds-${type}`).classList.toggle('hidden', type !== t);
     });
   }
@@ -365,6 +369,8 @@
       payload.chat_id   = document.getElementById('w-telegram-chat').value.trim();
     } else if (type === 'discord') {
       payload.webhook_url = document.getElementById('w-discord-webhook').value.trim();
+    } else if (type === 'fluxer') {
+      payload.webhook_url = document.getElementById('w-fluxer-webhook').value.trim();
     } else if (type === 'pushover') {
       payload.app_token = document.getElementById('w-pushover-token').value.trim();
       payload.user_key  = document.getElementById('w-pushover-user').value.trim();
